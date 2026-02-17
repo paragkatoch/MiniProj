@@ -9,7 +9,7 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git 'https://github.com/paragkatoch/MiniProj.git'
+                git branch: 'main', url:  'https://github.com/paragkatoch/MiniProj.git'
             }
         }
 
@@ -24,6 +24,7 @@ pipeline {
         stage('Push Image') {
             steps {
                 script {
+                    cat jenkinsfile
                     docker.withRegistry('', 'DockerHubCred') {
                         sh "docker tag calculator paragkatoch/calculator:latest"
                         sh "docker push paragkatoch/calculator:latest"
