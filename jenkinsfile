@@ -24,7 +24,6 @@ pipeline {
         stage('Push Image') {
             steps {
                 script {
-                    cat jenkinsfile
                     docker.withRegistry('', 'DockerHubCred') {
                         sh "docker tag calculator paragkatoch/calculator:latest"
                         sh "docker push paragkatoch/calculator:latest"
